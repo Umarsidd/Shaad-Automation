@@ -1,5 +1,27 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Twilio WhatsApp Sandbox
+
+Booking confirmations and production-ready updates can be sent through Twilio.
+For Sandbox testing, configure these server-only variables in `.env.local`:
+
+```text
+TWILIO_ACCOUNT_SID=AC...
+TWILIO_API_KEY_SID=SK...
+TWILIO_API_KEY_SECRET=your-rotated-api-key-secret
+TWILIO_WHATSAPP_FROM=whatsapp:+14155238886
+```
+
+Create a Twilio API key in the Console and use its secret; do not use or commit
+the account auth token. Add each test recipient to the Twilio WhatsApp Sandbox
+by having them send its join code before testing. The recipient number must be
+in E.164 format (for example, `+919876543210`). When all `TWILIO_*` variables
+are set, Twilio is used instead of the configured n8n or Meta provider. If no
+Twilio variables are set, the existing provider fallback behavior is unchanged.
+Sandbox recipients must have joined before messages can be delivered. For
+production, use an approved WhatsApp sender and follow Twilio/WhatsApp template
+and opt-in requirements.
+
 ## Getting Started
 
 First, run the development server:

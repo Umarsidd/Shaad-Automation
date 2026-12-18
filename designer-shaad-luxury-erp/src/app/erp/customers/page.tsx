@@ -1,8 +1,25 @@
+import { Suspense } from "react";
 import { ErpShell } from "@/components/erp/ErpShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
-export default async function CustomersPage() {
+export default function CustomersPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Customers">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading customers...
+          </div>
+        </ErpShell>
+      }
+    >
+      <CustomersPageContent />
+    </Suspense>
+  );
+}
+
+async function CustomersPageContent() {
   let customers: Array<{
     id: string;
     full_name: string;

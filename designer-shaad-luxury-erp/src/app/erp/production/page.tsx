@@ -28,7 +28,7 @@ interface ProductionItem {
   order: {
     order_number?: string;
     promised_delivery_date?: string;
-    customer?: { full_name?: string };
+    customer?: { full_name?: string; whatsapp_number?: string };
   } | null;
 }
 
@@ -54,10 +54,16 @@ export default function ProductionPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, stage, transcript }),
     });
+    const data = await res.json();
     if (res.ok) {
-      setStatusMsg(`Updated stage to "${stage.toUpperCase()}"`);
+      const delivery = data.notification?.status === "sent"
+        ? " WhatsApp automation sent the update."
+        : data.notification?.status === "failed"
+          ? ` WhatsApp automation failed: ${data.notification.errorMessage || "provider error"}. Use the manual WhatsApp update link.`
+          : "";
+      setStatusMsg(`Updated stage to "${stage.toUpperCase()}".${delivery}`);
       loadItems();
-    }
+    } else setStatusMsg(data.error || "Could not update production stage.");
   };
 
   const handleVoiceCommand = (item: ProductionItem) => {
@@ -206,6 +212,16 @@ export default function ProductionPage() {
                         </>
                       )}
                     </Button>
+                    {item.order?.customer?.whatsapp_number && (
+                      <a
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#C29A58]/50 px-3 py-2 text-xs font-semibold text-[#50101F] hover:bg-[#F8F3EA]"
+                        href={`https://wa.me/${item.order.customer.whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent(`Namaste ${item.order.customer.full_name || ""}, your ${item.garment_label} (Order ${item.order.order_number}) is now at ${item.stage.toUpperCase()} stage. We will keep you updated. — DESIGNER SHAAD`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        WhatsApp update
+                      </a>
+                    )}
                   </div>
                 </CardContent>
               </Card>

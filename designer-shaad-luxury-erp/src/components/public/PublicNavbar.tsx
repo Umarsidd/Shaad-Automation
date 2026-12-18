@@ -59,6 +59,12 @@ export function PublicNavbar() {
             </Link>
           ))}
           <Link
+            href="/customer/login"
+            className="text-xs font-medium uppercase tracking-[0.18em] text-[#F8F3EA]/90 transition-colors hover:text-[#C29A58]"
+          >
+            Track Order
+          </Link>
+          <Link
             href="/erp/bookings/new"
             className="rounded-full border border-[#C29A58] bg-[#50101F]/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F3EA] transition-all hover:bg-[#C29A58] hover:text-[#291820]"
           >
@@ -89,6 +95,13 @@ export function PublicNavbar() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/customer/login"
+              onClick={() => setMobileOpen(false)}
+              className="text-sm uppercase tracking-[0.16em] text-[#F8F3EA] hover:text-[#C29A58]"
+            >
+              Track Order
+            </Link>
             <Link
               href="/erp/bookings/new"
               onClick={() => setMobileOpen(false)}

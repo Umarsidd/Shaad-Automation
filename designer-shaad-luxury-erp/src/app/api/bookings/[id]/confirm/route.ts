@@ -28,11 +28,26 @@ export async function POST(
     return NextResponse.json({ error: "Booking not found" }, { status: 404 });
   }
 
+  const { data: existingOrder, error: existingOrderError } = await supabase
+    .from("orders")
+    .select("*")
+    .eq("booking_id", id)
+    .maybeSingle();
+  if (existingOrderError) {
+    return NextResponse.json({ error: existingOrderError.message }, { status: 500 });
+  }
+  if (existingOrder) {
+    return NextResponse.json({ order: existingOrder, alreadyConfirmed: true });
+  }
+
   // Mark booking confirmed
-  await supabase
+  const { error: bookingUpdateError } = await supabase
     .from("bookings")
     .update({ status: "confirmed", updated_at: new Date().toISOString() })
     .eq("id", id);
+  if (bookingUpdateError) {
+    return NextResponse.json({ error: bookingUpdateError.message }, { status: 500 });
+  }
 
   const orderNumber = `DS-${new Date().getFullYear()}-${Math.floor(
     1000 + Math.random() * 9000
@@ -86,7 +101,10 @@ export async function POST(
   }
 
   if (productionRows.length > 0) {
-    await supabase.from("production_items").insert(productionRows);
+    const { error: productionError } = await supabase.from("production_items").insert(productionRows);
+    if (productionError) {
+      return NextResponse.json({ error: `Order ${order.order_number} was created, but production items could not be queued: ${productionError.message}` }, { status: 500 });
+    }
   }
 
   const customer = booking.customer as {

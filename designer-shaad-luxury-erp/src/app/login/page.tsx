@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Scissors, Loader2, ArrowLeft } from "lucide-react";
@@ -14,6 +14,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [setupRequired, setSetupRequired] = useState(false);
+
+  useEffect(() => {
+    setSetupRequired(new URLSearchParams(window.location.search).get("setup") === "required");
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,6 +66,11 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={handleLogin} className="mt-8 space-y-4">
+          {setupRequired && (
+            <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+              Staff login is unavailable until the Supabase URL and anon key are configured for this deployment.
+            </div>
+          )}
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#291820]">
               Staff Email

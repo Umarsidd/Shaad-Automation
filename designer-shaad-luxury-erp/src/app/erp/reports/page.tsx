@@ -1,9 +1,26 @@
+import { Suspense } from "react";
 import { ErpShell } from "@/components/erp/ErpShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { formatCurrency } from "@/lib/utils";
 
-export default async function ReportsPage() {
+export default function ReportsPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Reports">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading reports...
+          </div>
+        </ErpShell>
+      }
+    >
+      <ReportsContent />
+    </Suspense>
+  );
+}
+
+async function ReportsContent() {
   let totalRevenue = 0;
   let totalAdvance = 0;
   let totalBalance = 0;

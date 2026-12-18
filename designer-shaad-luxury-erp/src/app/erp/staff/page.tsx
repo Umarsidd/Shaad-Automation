@@ -1,9 +1,26 @@
+import { Suspense } from "react";
 import { ErpShell } from "@/components/erp/ErpShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
-export default async function StaffPage() {
+export default function StaffPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Staff">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading staff...
+          </div>
+        </ErpShell>
+      }
+    >
+      <StaffContent />
+    </Suspense>
+  );
+}
+
+async function StaffContent() {
   let staff: Array<{
     id: string;
     full_name: string;

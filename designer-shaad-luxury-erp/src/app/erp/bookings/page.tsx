@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { ErpShell } from "@/components/erp/ErpShell";
@@ -6,7 +7,23 @@ import { Badge } from "@/components/ui/badge";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { formatCurrency } from "@/lib/utils";
 
-export default async function BookingsListPage() {
+export default function BookingsListPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Bookings">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading bookings...
+          </div>
+        </ErpShell>
+      }
+    >
+      <BookingsListContent />
+    </Suspense>
+  );
+}
+
+async function BookingsListContent() {
   let bookings: Array<{
     id: string;
     booking_code: string;

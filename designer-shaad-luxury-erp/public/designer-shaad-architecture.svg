@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="title desc">
+  <title id="title">Designer Shaad website, ERP, customer tracking, and n8n architecture</title>
+  <desc id="desc">Architecture diagram showing public website and staff portal connecting to Supabase, booking and production flows, customer WhatsApp, and optional n8n automation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0v6l9-3z" fill="#C29A58"/></marker>
+    <style>
+      .bg{fill:#f8f3ea}.box{fill:#fff;stroke:#d8c29c;stroke-width:2;rx:18}.wine{fill:#50101f}.gold{fill:#c29a58}.title{font:700 30px Arial;fill:#50101f}.head{font:700 18px Arial;fill:#50101f}.body{font:14px Arial;fill:#59464d}.small{font:12px Arial;fill:#59464d}.line{stroke:#c29a58;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="920"/>
+  <text x="64" y="62" class="title">DESIGNER SHAAD · END TO END SYSTEM</text>
+  <text x="64" y="91" class="body">Public enquiry → staff operations → order production → customer tracking and WhatsApp updates</text>
+
+  <rect x="60" y="135" width="400" height="190" class="box"/><text x="88" y="171" class="head">PUBLIC WEBSITE</text>
+  <text x="88" y="207" class="body">Appointment form · service pages</text><text x="88" y="234" class="body">Customer phone OTP sign-in</text><text x="88" y="261" class="body">My Orders · garment stage timeline</text><text x="88" y="294" class="small">Next.js public pages</text>
+
+  <rect x="550" y="135" width="420" height="190" class="box"/><text x="578" y="171" class="head">STAFF ERP · AUTHENTICATED</text>
+  <text x="578" y="207" class="body">Appointments inbox · WhatsApp follow-up</text><text x="578" y="234" class="body">Convert enquiry → customer profile</text><text x="578" y="261" class="body">5-step booking → confirm → order</text><text x="578" y="294" class="small">Bookings · Customers · Production · Reports</text>
+
+  <rect x="1070" y="135" width="370" height="190" class="box"/><text x="1098" y="171" class="head">SUPABASE</text>
+  <text x="1098" y="207" class="body">Auth · Postgres · Row Level Security</text><text x="1098" y="234" class="body">appointments · customers · bookings</text><text x="1098" y="261" class="body">orders · production_items · notifications</text><text x="1098" y="294" class="small">Phone-verified order lookup RPC</text>
+
+  <path d="M460 228h80" class="line"/><path d="M970 228h90" class="line"/>
+
+  <rect x="60" y="420" width="400" height="190" class="box"/><text x="88" y="456" class="head">BOOKING &amp; ORDER LIFECYCLE</text>
+  <text x="88" y="492" class="body">Appointment starts as an enquiry</text><text x="88" y="519" class="body">Staff creates or matches customer</text><text x="88" y="546" class="body">Confirmed booking creates the order</text><text x="88" y="579" class="small">Garment units enter production queue</text>
+
+  <rect x="550" y="420" width="420" height="190" class="box"/><text x="578" y="456" class="head">PRODUCTION TRACKING</text>
+  <text x="578" y="492" class="body">Cutting → Stitching → Embroidery</text><text x="578" y="519" class="body">→ Finishing → QC → Ready</text><text x="578" y="546" class="body">Staff updates stage and voice notes</text><text x="578" y="579" class="small">Customer portal reads order and garment stages</text>
+
+  <rect x="1070" y="420" width="370" height="190" class="box"/><text x="1098" y="456" class="head">WHATSAPP UPDATES</text>
+  <text x="1098" y="492" class="body">Manual: staff opens prefilled WhatsApp</text><text x="1098" y="519" class="body">Automatic: booking / ready event</text><text x="1098" y="546" class="body">Delivery via Cloud API or Twilio</text><text x="1098" y="579" class="small">Attempt log when service role is configured</text>
+
+  <path d="M250 325v85" class="line"/><path d="M760 325v85" class="line"/><path d="M1270 325v85" class="line"/>
+  <path d="M460 515h80" class="line"/><path d="M970 515h90" class="line"/>
+
+  <rect x="550" y="700" width="420" height="150" class="box"/><text x="578" y="737" class="head">N8N · OPTIONAL AUTOMATION</text>
+  <text x="578" y="773" class="body">Booking webhook → secret check → WhatsApp</text><text x="578" y="800" class="body">Production webhook → secret check → WhatsApp</text><text x="578" y="829" class="small">Workflows must be imported, configured, and activated</text>
+  <path d="M760 610v80" class="line dash"/><path d="M988 775h82" class="line dash"/>
+  <text x="64" y="884" class="small">Current limits: appointment is an enquiry until staff converts it; order exists only after booking confirmation. Live provider delivery requires credentials and active workflows.</text>
+</svg>

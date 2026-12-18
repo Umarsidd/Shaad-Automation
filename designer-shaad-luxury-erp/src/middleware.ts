@@ -5,8 +5,14 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // If Supabase is not configured yet, allow routes to render with setup banner.
+  // Fail closed for staff pages; otherwise an unconfigured deployment exposes the ERP shell.
   if (!url || !anonKey) {
+    if (request.nextUrl.pathname.startsWith("/erp")) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.searchParams.set("setup", "required");
+      return NextResponse.redirect(loginUrl);
+    }
     return NextResponse.next();
   }
 

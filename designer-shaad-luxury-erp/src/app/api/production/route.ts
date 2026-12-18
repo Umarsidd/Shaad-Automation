@@ -80,16 +80,17 @@ export async function PATCH(request: Request) {
     customer?: { full_name?: string; whatsapp_number?: string };
   } | null;
 
-  if (parsed.data.stage === "ready" && order?.customer?.whatsapp_number) {
-    await dispatchCustomerNotification({
+  let notification: { status: "queued" | "sent" | "failed"; errorMessage: string | null } | null = null;
+  if (order?.customer?.whatsapp_number) {
+    notification = await dispatchCustomerNotification({
       eventType: "production_stage_updated",
       recipientPhone: order.customer.whatsapp_number,
       customerName: order.customer.full_name || "Valued Client",
       orderNumber: order.order_number || "",
-      messageText: `Great news! Your ${item.garment_label} (Order ${order.order_number}) at DESIGNER SHAAD is now READY for fitting & pickup.`,
+      messageText: `Namaste ${order.customer.full_name || ""}, your ${item.garment_label} (Order ${order.order_number}) at DESIGNER SHAAD is now at ${parsed.data.stage.toUpperCase()} stage.`,
       metadata: { stage: parsed.data.stage, productionItemId: item.id },
     });
   }
 
-  return NextResponse.json({ item });
+  return NextResponse.json({ item, notification });
 }

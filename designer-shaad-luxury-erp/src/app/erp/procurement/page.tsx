@@ -1,10 +1,27 @@
+import { Suspense } from "react";
 import { ErpShell } from "@/components/erp/ErpShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { formatCurrency } from "@/lib/utils";
 
-export default async function ProcurementPage() {
+export default function ProcurementPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Procurement">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading procurement...
+          </div>
+        </ErpShell>
+      }
+    >
+      <ProcurementContent />
+    </Suspense>
+  );
+}
+
+async function ProcurementContent() {
   let suppliers: Array<{
     id: string;
     name: string;

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Home,
   CalendarCheck,
+  CalendarDays,
   ShoppingBag,
   Users,
   Shirt,
@@ -21,6 +22,7 @@ import { cn } from "@/lib/utils";
 export const ERP_NAV_ITEMS = [
   { href: "/erp/dashboard", label: "Dashboard", icon: Home },
   { href: "/erp/bookings", label: "Bookings", icon: CalendarCheck },
+  { href: "/erp/appointments", label: "Appointments", icon: CalendarDays },
   { href: "/erp/orders", label: "Orders", icon: ShoppingBag },
   { href: "/erp/customers", label: "Customers", icon: Users },
   { href: "/erp/production", label: "Production", icon: Shirt },

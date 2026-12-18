@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { FileDown } from "lucide-react";
 import { ErpShell } from "@/components/erp/ErpShell";
@@ -5,7 +6,23 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
-export default async function OrdersPage() {
+export default function OrdersPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Orders">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading orders...
+          </div>
+        </ErpShell>
+      }
+    >
+      <OrdersContent />
+    </Suspense>
+  );
+}
+
+async function OrdersContent() {
   let orders: Array<{
     id: string;
     order_number: string;

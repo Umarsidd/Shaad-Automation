@@ -47,13 +47,23 @@ const INITIAL_STATE: BookingWizardState = {
 
 export function BookingWizard({
   initialState,
+  initialCustomer,
 }: {
   initialState?: BookingWizardState;
+  initialCustomer?: { full_name: string; whatsapp_number: string; location?: string | null };
 }) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [state, setState] = useState<BookingWizardState>(
-    initialState || INITIAL_STATE
+    initialState || (initialCustomer ? {
+      ...INITIAL_STATE,
+      customer: {
+        ...INITIAL_STATE.customer,
+        full_name: initialCustomer.full_name,
+        whatsapp_number: initialCustomer.whatsapp_number,
+        location: initialCustomer.location || "",
+      },
+    } : INITIAL_STATE)
   );
   const [saving, setSaving] = useState(false);
   const [confirming, setConfirming] = useState(false);

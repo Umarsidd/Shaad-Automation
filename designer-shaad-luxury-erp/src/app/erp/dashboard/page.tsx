@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   Plus,
@@ -13,7 +14,23 @@ import { Badge } from "@/components/ui/badge";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { formatCurrency } from "@/lib/utils";
 
-export default async function ErpDashboardPage() {
+export default function ErpDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <ErpShell title="Dashboard">
+          <div className="py-12 text-center text-sm text-[#6E565E]">
+            Loading dashboard...
+          </div>
+        </ErpShell>
+      }
+    >
+      <ErpDashboardContent />
+    </Suspense>
+  );
+}
+
+async function ErpDashboardContent() {
   let totalBookings = 0;
   let activeOrders = 0;
   let totalRevenue = 0;
