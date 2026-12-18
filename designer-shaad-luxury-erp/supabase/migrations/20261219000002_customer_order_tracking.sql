@@ -40,7 +40,7 @@ create trigger production_stage_event_trigger
   for each row execute function private.record_production_stage_event();
 
 insert into public.production_stage_events(production_item_id, new_stage, created_at)
-select pi.id, pi.stage, pi.created_at
+select pi.id, pi.stage, coalesce(pi.updated_at, now())
 from public.production_items pi
 where not exists (
   select 1 from public.production_stage_events e where e.production_item_id = pi.id
