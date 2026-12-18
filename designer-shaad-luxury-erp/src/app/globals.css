@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F3EA;
+  --foreground: #291820;
+  --brand-burgundy: #50101F;
+  --brand-burgundy-dark: #3B0B16;
+  --brand-gold: #C29A58;
+  --brand-gold-soft: #F3E8D2;
+  --brand-ivory: #F8F3EA;
+  --brand-wine: #291820;
+  --surface-card: #FFFFFF;
+  --border-warm: #E5D9C5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-burgundy: var(--brand-burgundy);
+  --color-burgundy-dark: var(--brand-burgundy-dark);
+  --color-gold: var(--brand-gold);
+  --color-gold-soft: var(--brand-gold-soft);
+  --color-ivory: var(--brand-ivory);
+  --color-wine: var(--brand-wine);
+  --color-card: var(--surface-card);
+  --color-border-warm: var(--border-warm);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.font-luxury {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
