@@ -57,8 +57,8 @@ export function AppointmentForm() {
   };
 
   return (
-    <section id="appointment" className="bg-[#F8F3EA] py-24 px-6">
-      <div className="mx-auto max-w-4xl rounded-3xl border border-[#C29A58]/40 bg-white p-8 shadow-xl sm:p-12">
+    <section id="appointment" className="bg-[#F8F3EA] py-16 sm:py-24 px-4 sm:px-6">
+      <div className="mx-auto max-w-4xl rounded-3xl border border-[#C29A58]/40 bg-white p-6 shadow-xl sm:p-12">
         <div className="text-center">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#C29A58]">
             <Calendar className="h-3.5 w-3.5" />

@@ -23,7 +23,7 @@ const TESTIMONIALS = [
 
 export function TestimonialsSection() {
   return (
-    <section className="bg-[#50101F] py-20 px-6 text-[#F8F3EA]">
+    <section className="bg-[#50101F] py-16 sm:py-20 px-4 sm:px-6 text-[#F8F3EA]">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C29A58]">

@@ -3,7 +3,7 @@ import { Crown, Scissors, CheckCircle2 } from "lucide-react";
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-[#F8F3EA] py-24 px-6">
+    <section id="services" className="bg-[#F8F3EA] py-16 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C29A58]">
